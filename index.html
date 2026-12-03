@@ -1,0 +1,464 @@
+<title>Portfólio Letícia Graziella</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: coluna única de ~1080px; o herói é o quadro de filas do GitLab, e cada projeto se prende à etapa do fluxo onde atua. */
+:root {
+  --bg: #F4F5F7;
+  --surface: #FFFFFF;
+  --fg: #15171C;
+  --muted: #5A6070;
+  --line: #DADDE4;
+  --accent: #0B6E69;
+  --accent-soft: #DDEFED;
+  --bad: #B8352A;
+  --warn: #9A6410;
+  --ok: #2B7A4B;
+  --bad-soft: #F7E3E0;
+  --warn-soft: #F6ECD8;
+  --ok-soft: #E1F0E6;
+  --code-bg: #EEF0F3;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1115; --surface: #171A20; --fg: #E7E9EE; --muted: #9AA1AE; --line: #2A2F39;
+    --accent: #47BDB2; --accent-soft: #14302E;
+    --bad: #EE7B6F; --warn: #E2B05A; --ok: #6BC690;
+    --bad-soft: #3A1E1B; --warn-soft: #362B17; --ok-soft: #18301F; --code-bg: #1C2028;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1115; --surface: #171A20; --fg: #E7E9EE; --muted: #9AA1AE; --line: #2A2F39;
+  --accent: #47BDB2; --accent-soft: #14302E;
+  --bad: #EE7B6F; --warn: #E2B05A; --ok: #6BC690;
+  --bad-soft: #3A1E1B; --warn-soft: #362B17; --ok-soft: #18301F; --code-bg: #1C2028;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 72px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+p { margin: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+code, .mono { font-family: var(--font-mono); font-size: .88em; }
+
+/* ---------- topo ---------- */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.who { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--bg);
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.who strong { display: block; font-weight: 600; }
+.who span { color: var(--muted); font-size: 14px; }
+.top nav { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+
+/* ---------- herói ---------- */
+.hero { display: grid; gap: 28px; }
+.hero h1 { font-size: clamp(34px, 5.6vw, 60px); font-weight: 700; letter-spacing: -.02em; max-width: 17ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 18px; color: var(--muted); max-width: 62ch; }
+
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 18px; }
+.board-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.lanes-scroll { overflow-x: auto; padding-bottom: 4px; }
+.lanes { display: grid; grid-template-columns: repeat(6, minmax(118px, 1fr)); gap: 10px; min-width: 760px; }
+.lane { border-top: 3px solid var(--line); padding-top: 10px; display: grid; gap: 8px; align-content: start; }
+.lane h4 { margin: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+.lane.hot { border-top-color: var(--accent); }
+.tool { font-size: 13px; line-height: 1.35; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--fg); text-decoration: none; display: block; }
+.tool b { display: block; font-weight: 600; }
+.tool small { color: var(--muted); font-size: 12px; }
+.tool:hover { outline: 1px solid var(--accent); }
+.span-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(118px, 1fr)); gap: 10px; }
+.bar { border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35; text-decoration: none; color: var(--fg); border: 1px dashed var(--accent); }
+.bar b { font-weight: 600; }
+.bar small { color: var(--muted); font-size: 12px; }
+.bar:hover { background: var(--accent-soft); }
+.board-note { font-size: 13px; color: var(--muted); }
+
+/* ---------- chips no estilo de label ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); background: var(--surface); white-space: nowrap; }
+.scoped { display: inline-flex; border-radius: 999px; overflow: hidden; font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--accent); }
+.scoped span { padding: 2px 8px; }
+.scoped span:first-child { background: var(--accent); color: var(--bg); }
+
+/* ---------- números ---------- */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact { padding: 18px 16px; display: grid; gap: 2px; }
+.fact + .fact { border-left: 1px solid var(--line); }
+.fact b { font-family: var(--font-display); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--muted); }
+
+/* ---------- projetos ---------- */
+.section-head { display: grid; gap: 8px; }
+.section-head h2 { font-size: clamp(26px, 3.4vw, 36px); }
+.projects { display: grid; gap: 56px; }
+.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 28px; border-top: 1px solid var(--line); }
+.p-text { display: grid; gap: 16px; min-width: 0; }
+.p-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.p-text h3 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+.p-text .problem { font-size: 17px; }
+.p-text ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.p-text li::marker { color: var(--accent); }
+.repo { font-family: var(--font-mono); font-size: 13px; }
+.p-visual { min-width: 0; display: grid; gap: 10px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.panel-title { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.caption { font-size: 12px; color: var(--muted); }
+
+/* calendário de risco */
+.week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.day { border-radius: 8px; padding: 10px 8px; text-align: center; display: grid; gap: 4px; font-size: 13px; }
+.day b { font-family: var(--font-display); font-size: 20px; }
+.day .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; }
+.d-bad { background: var(--bad-soft); color: var(--bad); }
+.d-warn { background: var(--warn-soft); color: var(--warn); }
+.d-ok { background: var(--ok-soft); color: var(--ok); }
+.d-today { outline: 2px solid var(--fg); outline-offset: -2px; }
+.legend { display: grid; gap: 6px; font-size: 13px; }
+.legend div { display: flex; gap: 8px; align-items: baseline; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; transform: translateY(-1px); }
+
+/* regras de alerta */
+.rules { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rules th { text-align: left; font-weight: 500; color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); }
+.rules td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rules tr:last-child td { border-bottom: 0; }
+.msg { border-left: 3px solid var(--accent); background: var(--code-bg); border-radius: 0 8px 8px 0; padding: 10px 12px; font-size: 14px; display: grid; gap: 2px; }
+.msg small { color: var(--muted); font-size: 12px; }
+
+/* correção fuzzy */
+.fix { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 10px; align-items: center; font-family: var(--font-mono); font-size: 13px; }
+.fix .in { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 1px; }
+.fix .out { color: var(--ok); }
+.fix .arrow { color: var(--muted); }
+.fix .score { color: var(--muted); font-size: 11.5px; text-align: right; }
+.sigma { position: relative; height: 54px; border-radius: 8px; background: var(--code-bg); overflow: hidden; }
+.sigma .band { position: absolute; top: 0; bottom: 0; left: 22%; right: 22%; background: var(--ok-soft); border-left: 1px dashed var(--ok); border-right: 1px dashed var(--ok); }
+.sigma .mean { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--ok); }
+.sigma i { position: absolute; top: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--muted); }
+.sigma i.out { background: var(--bad); width: 11px; height: 11px; }
+.sigma-labels { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--muted); padding: 0 2px; }
+
+/* transferência sql */
+.dbflow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.db { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: grid; gap: 2px; }
+.db b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--muted); }
+.dbflow .arrow { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-align: center; }
+.typemap { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; }
+.typemap td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.typemap td:last-child { text-align: right; color: var(--accent); }
+.typemap tr:last-child td { border-bottom: 0; }
+
+pre { margin: 0; background: var(--code-bg); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; color: var(--fg); }
+pre .c { color: var(--muted); }
+pre .k { color: var(--accent); }
+
+/* ---------- competências ---------- */
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.skill { display: grid; gap: 10px; align-content: start; }
+.skill h3 { font-size: 17px; font-weight: 700; }
+.skill p { font-size: 14px; color: var(--muted); }
+
+/* ---------- linha do tempo ---------- */
+.timeline { display: grid; gap: 0; }
+.tl { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.tl time { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl b { font-weight: 600; }
+.tl p { font-size: 14px; color: var(--muted); }
+
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+@media (max-width: 880px) {
+  .project { grid-template-columns: 1fr; gap: 24px; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 520px) {
+  .wrap { gap: 56px; padding-block: 24px 48px; }
+  .skills { grid-template-columns: 1fr; }
+  .tl { grid-template-columns: 1fr; gap: 4px; }
+  .fix { grid-template-columns: 1fr auto 1fr; }
+  .fix .score { display: none; }
+  .week { gap: 4px; }
+  .day { padding: 8px 4px; }
+  .day .tag { font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool, .bar { transition: background .15s, outline-color .15s; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="who">
+      <div class="avatar" aria-hidden="true">LG</div>
+      <div><strong>Letícia Graziella</strong><span>Dados, automação e integrações</span></div>
+    </div>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#competencias">Competências</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="https://github.com/Leticia-Graziella" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/let%C3%ADcia-grazi%C3%A9lla-mineguini-dos-santos-a504171b3/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Portfólio · Python · GitLab API · C#</p>
+    <h1>Faço o GitLab mostrar <em>onde cada chamado está</em> e quanto tempo ele levou.</h1>
+    <p class="lede">Construo ferramentas internas que leem issues, labels e lançamentos de horas do GitLab e devolvem isso como alerta, dashboard ou relatório. Os três projetos mais recentes cobrem o ciclo inteiro de um chamado. Antes disso, comecei com C# e SQL Server.</p>
+
+    <div class="board" aria-label="Fluxo de filas do GitLab e onde cada ferramenta atua">
+      <div class="board-head">
+        <span class="eyebrow">Fluxo de um chamado no GitLab</span>
+        <span class="scoped"><span>fila</span><span>label</span></span>
+      </div>
+      <div class="lanes-scroll">
+        <div class="lanes">
+          <div class="lane hot"><h4>New</h4>
+            <a class="tool" href="#alerta"><b>Alerta</b><small>cobra o tempo de triagem</small></a>
+          </div>
+          <div class="lane"><h4>Incompleto</h4></div>
+          <div class="lane hot"><h4>Triado</h4>
+            <a class="tool" href="#alerta"><b>Alerta</b><small>na entrada da fila</small></a>
+          </div>
+          <div class="lane hot"><h4>Desenvolvimento</h4>
+            <a class="tool" href="#alerta"><b>Alerta</b><small>cobra Dev, Especificação ou Teste</small></a>
+          </div>
+          <div class="lane hot"><h4>Code Review</h4>
+            <a class="tool" href="#alerta"><b>Alerta</b><small>avisa os 3 revisores</small></a>
+          </div>
+          <div class="lane"><h4>Validacao</h4></div>
+          <div class="span-row">
+            <a class="bar" href="#risco" style="grid-column: 1 / -1"><b>Relatório de Chamados em Risco</b> <small>· todas as filas abertas, pelo prazo de entrega</small></a>
+            <a class="bar" href="#horas" style="grid-column: 1 / -1"><b>Dashboard de Horas</b> <small>· todos os lançamentos de tempo, por dia, pessoa e atividade</small></a>
+          </div>
+        </div>
+      </div>
+      <p class="board-note">As filas são as labels reais usadas nos projetos. Clique numa ferramenta para ir ao projeto.</p>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Resumo">
+    <div class="fact"><b>4</b><span>projetos publicados</span></div>
+    <div class="fact"><b>3</b><span>ferramentas sobre a API do GitLab</span></div>
+    <div class="fact"><b>REST + GraphQL</b><span>as duas APIs do GitLab</span></div>
+    <div class="fact"><b>2021–2026</b><span>período dos commits</span></div>
+  </section>
+
+  <section id="projetos" class="projects">
+    <div class="section-head">
+      <p class="eyebrow">Projetos</p>
+      <h2>O que cada ferramenta resolve</h2>
+    </div>
+
+    <!-- 1. Relatório de risco -->
+    <article class="project" id="risco">
+      <div class="p-text">
+        <div class="p-meta"><span class="mono">nov 2025 – fev 2026</span><span class="chips"><span class="chip">Streamlit</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">GitLab REST v4</span></span></div>
+        <h3>Relatório de Chamados em Risco</h3>
+        <p class="problem">Com dezenas de chamados abertos em várias squads, ninguém conseguia ver de uma vez quais já tinham estourado o prazo e quais estavam prestes a estourar.</p>
+        <ul>
+          <li>Busca as issues abertas e separa as labels em owner, squad, projeto, fila, tipo, complexidade (C1–C3) e classe de resolução.</li>
+          <li>Classifica cada chamado como <b>PROBLEMA</b>, <b>RISCO</b> ou <b>Ok</b> pela data de entrega, contando o fim de semana: na quinta e na sexta o alerta de risco alcança a segunda e a terça.</li>
+          <li>Gráfico de barras, pizza e tabela com totais, filtros por responsável, squad e fila, e a coluna de prazo colorida.</li>
+          <li>Cache de 1 hora nas chamadas à API para o painel abrir rápido.</li>
+        </ul>
+        <a class="repo" href="https://github.com/Leticia-Graziella/Relatorio-GitLab" target="_blank" rel="noopener">github.com/Leticia-Graziella/Relatorio-GitLab ↗</a>
+      </div>
+      <div class="p-visual">
+        <div class="panel">
+          <div class="panel-title"><span>Regra de classificação</span><span>exemplo: hoje é quinta</span></div>
+          <div class="week" role="img" aria-label="Quinta: problema. Sexta: risco. Segunda: risco. Terça e quarta: ok.">
+            <div class="day d-bad d-today"><span>Qui</span><b>06</b><span class="tag">PROBLEMA</span></div>
+            <div class="day d-warn"><span>Sex</span><b>07</b><span class="tag">RISCO</span></div>
+            <div class="day d-warn"><span>Seg</span><b>10</b><span class="tag">RISCO</span></div>
+            <div class="day d-ok"><span>Ter</span><b>11</b><span class="tag">OK</span></div>
+            <div class="day d-ok"><span>Qua</span><b>12</b><span class="tag">OK</span></div>
+          </div>
+          <div class="legend">
+            <div><span class="dot" style="background: var(--bad)"></span>Prazo hoje ou vencido</div>
+            <div><span class="dot" style="background: var(--warn)"></span>Vence em até dois dias úteis</div>
+            <div><span class="dot" style="background: var(--ok)"></span>Dentro do prazo</div>
+          </div>
+        </div>
+        <p class="caption">Datas ilustrativas. A regra é a mesma de <code>buscaDados.py</code>.</p>
+      </div>
+    </article>
+
+    <!-- 2. Dashboard de horas -->
+    <article class="project" id="horas">
+      <div class="p-text">
+        <div class="p-meta"><span class="mono">abr – set 2025</span><span class="chips"><span class="chip">Streamlit</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">RapidFuzz</span><span class="chip">REST + GraphQL</span></span></div>
+        <h3>Dashboard de Horas</h3>
+        <p class="problem">O GitLab guarda o tempo gasto em cada issue, mas não mostra quem lançou quanto por dia, em que tipo de atividade, nem quando um lançamento foge do padrão.</p>
+        <ul>
+          <li>Reconstrói cada lançamento a partir das notas da issue com expressões regulares, inclusive os removidos com <code>deleted … of spent time</code>, que são descontados.</li>
+          <li>Busca os timelogs via GraphQL para ter o resumo (Triagem, Review, Teste…) de cada lançamento.</li>
+          <li>Corrige erros de digitação no resumo com correspondência aproximada contra 10 categorias válidas.</li>
+          <li>Indicadores de média, máximo e mínimo por dia, e uma tabela de lançamentos discrepantes (fora de média ± 2 desvios-padrão).</li>
+        </ul>
+        <a class="repo" href="https://github.com/Leticia-Graziella/Contabiliza-o_tempo" target="_blank" rel="noopener">github.com/Leticia-Graziella/Contabiliza-o_tempo ↗</a>
+      </div>
+      <div class="p-visual">
+        <div class="panel">
+          <div class="panel-title"><span>Correção do resumo</span><span>só aplica com similaridade &gt; 80</span></div>
+          <div class="fix">
+            <span class="in">Desenvolvimeto</span><span class="arrow">→</span><span class="out">Desenvolvimento</span>
+            <span class="in">reveiw</span><span class="arrow">→</span><span class="out">Review</span>
+            <span class="in">Especificacao</span><span class="arrow">→</span><span class="out">Especificação</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Discrepantes</span><span>horas por lançamento</span></div>
+          <div class="sigma" role="img" aria-label="Pontos dentro da faixa de dois desvios-padrão e dois pontos fora, destacados">
+            <div class="band"></div><div class="mean"></div>
+            <i class="out" style="left: 9%"></i>
+            <i style="left: 30%"></i><i style="left: 38%"></i><i style="left: 45%"></i><i style="left: 49%"></i>
+            <i style="left: 53%"></i><i style="left: 58%"></i><i style="left: 66%"></i><i style="left: 72%"></i>
+            <i class="out" style="left: 91%"></i>
+          </div>
+          <div class="sigma-labels"><span>−2σ</span><span>média</span><span>+2σ</span></div>
+        </div>
+        <p class="caption">Exemplos ilustrativos; as categorias e o limite de 80 vêm de <code>dashboard.py</code>.</p>
+      </div>
+    </article>
+
+    <!-- 3. Alerta -->
+    <article class="project" id="alerta">
+      <div class="p-text">
+        <div class="p-meta"><span class="mono">nov 2025</span><span class="chips"><span class="chip">FastAPI</span><span class="chip">Webhook</span><span class="chip">GitLab GraphQL</span><span class="chip">Teams</span></span></div>
+        <h3>Alerta de Time Tracking</h3>
+        <p class="problem">Os relatórios de horas só são confiáveis se o tempo for lançado na hora certa. Esquecer de lançar ao mudar de fila era comum e só aparecia no fim do mês.</p>
+        <ul>
+          <li>Recebe o webhook do GitLab sempre que as labels de uma issue mudam.</li>
+          <li>Compara as labels antigas e novas para descobrir a fila de origem e a de destino.</li>
+          <li>Lê o último lançamento de tempo via GraphQL e confere se o resumo combina com a etapa que acabou.</li>
+          <li>Se não combina, manda uma mensagem no Teams para quem precisa lançar: o responsável da triagem, o desenvolvedor da issue ou os três revisores.</li>
+        </ul>
+        <a class="repo" href="https://github.com/Leticia-Graziella/Alerta_TimeTracking_GitLab" target="_blank" rel="noopener">github.com/Leticia-Graziella/Alerta_TimeTracking_GitLab ↗</a>
+      </div>
+      <div class="p-visual">
+        <div class="panel">
+          <div class="panel-title"><span>Regras por transição</span></div>
+          <div style="overflow-x: auto">
+            <table class="rules">
+              <thead><tr><th>Saindo de</th><th>Último resumo esperado</th><th>Quem recebe</th></tr></thead>
+              <tbody>
+                <tr><td>New / indo para Triado</td><td>Triagem</td><td>Triagem</td></tr>
+                <tr><td>Desenvolvimento</td><td>Desenvolvimento, Especificação ou Teste</td><td>Responsável da issue</td></tr>
+                <tr><td>Code Review</td><td>Review</td><td>Os 3 revisores</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="msg"><small>Mensagem enviada no Teams</small>Lançar tempo de Review no chamado: Ajuste na integração de pedidos</div>
+        </div>
+        <p class="caption">O título do chamado na mensagem é ilustrativo.</p>
+      </div>
+    </article>
+
+    <!-- 4. Transferência SQL -->
+    <article class="project" id="sql">
+      <div class="p-text">
+        <div class="p-meta"><span class="mono">mai 2021 · Academy Coding</span><span class="chips"><span class="chip">C#</span><span class="chip">.NET Core 3.1</span><span class="chip">WinForms</span><span class="chip">SQL Server</span></span></div>
+        <h3>Ferramenta de Transferência de Cadastro</h3>
+        <p class="problem">Copiar uma tabela de um SQL Server para outro exigia criar a estrutura à mão no destino antes de mover os dados.</p>
+        <ul>
+          <li>Tela única com origem e destino: servidor, banco, tabela e autenticação do Windows ou usuário e senha.</li>
+          <li>Lê a tabela de origem e descobre o tipo de cada coluna pelos tipos do .NET.</li>
+          <li>Gera o <code>CREATE TABLE</code> no destino e copia as linhas com <code>SqlBulkCopy</code>.</li>
+          <li>Valida campos obrigatórios e mostra o erro do SQL Server quando algo falha.</li>
+        </ul>
+        <a class="repo" href="https://github.com/Leticia-Graziella/BD002-2021" target="_blank" rel="noopener">github.com/Leticia-Graziella/BD002-2021 ↗</a>
+      </div>
+      <div class="p-visual">
+        <div class="panel">
+          <div class="dbflow">
+            <div class="db"><b>Source</b>servidor · banco · tabela</div>
+            <div class="arrow">CREATE TABLE<br>+ BulkCopy →</div>
+            <div class="db"><b>Target</b>servidor · banco · nova tabela</div>
+          </div>
+          <table class="typemap" aria-label="Mapeamento de tipos .NET para SQL Server">
+            <tr><td>string</td><td>NVarChar(max)</td></tr>
+            <tr><td>int / long</td><td>Int / BigInt</td></tr>
+            <tr><td>DateTime</td><td>DateTime2</td></tr>
+            <tr><td>decimal</td><td>Money</td></tr>
+            <tr><td>bool</td><td>Bit</td></tr>
+          </table>
+        </div>
+        <p class="caption">Trecho do mapa de tipos em <code>SqlHelper.cs</code> (14 tipos no total).</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="competencias" style="display: grid; gap: 28px">
+    <div class="section-head">
+      <p class="eyebrow">Competências</p>
+      <h2>O que aparece no código</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Python para dados</h3>
+        <p>Tratamento e agregação com pandas, gráficos com Plotly e painéis interativos com Streamlit.</p>
+        <div class="chips"><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">Streamlit</span><span class="chip">RapidFuzz</span></div>
+      </div>
+      <div class="skill">
+        <h3>APIs e integrações</h3>
+        <p>Consumo da API REST v4 e da GraphQL do GitLab, recepção de webhooks e envio de notificações.</p>
+        <div class="chips"><span class="chip">requests</span><span class="chip">GraphQL</span><span class="chip">FastAPI</span><span class="chip">webhooks</span></div>
+      </div>
+      <div class="skill">
+        <h3>Regras de negócio</h3>
+        <p>Prazos com dias úteis, validação de etapas de trabalho, limpeza de texto livre e detecção de valores fora do padrão.</p>
+        <div class="chips"><span class="chip">regex</span><span class="chip">datas</span><span class="chip">estatística</span></div>
+      </div>
+      <div class="skill">
+        <h3>C# e SQL Server</h3>
+        <p>Aplicação desktop em WinForms com ADO.NET, conexões configuráveis e carga em massa.</p>
+        <div class="chips"><span class="chip">C#</span><span class="chip">WinForms</span><span class="chip">ADO.NET</span><span class="chip">T-SQL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trajetoria" style="display: grid; gap: 20px">
+    <div class="section-head">
+      <p class="eyebrow">Trajetória</p>
+      <h2>Linha do tempo dos projetos</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl"><time>mai 2021</time><div><b>Ferramenta de Transferência de Cadastro</b><p>Projeto da Academy Coding em C# e SQL Server.</p></div></div>
+      <div class="tl"><time>abr 2025</time><div><b>Dashboard de Horas</b><p>Primeira ferramenta sobre a API do GitLab, com análise de horas lançadas.</p></div></div>
+      <div class="tl"><time>nov 2025</time><div><b>Alerta de Time Tracking</b><p>Passa da análise para a prevenção: cobra o lançamento na hora da mudança de fila.</p></div></div>
+      <div class="tl"><time>fev 2026</time><div><b>Relatório de Chamados em Risco</b><p>Visão de prazos para as squads, com classificação automática de risco.</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Letícia Graziella</span>
+    <span class="foot-links"><a href="https://github.com/Leticia-Graziella" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/let%C3%ADcia-grazi%C3%A9lla-mineguini-dos-santos-a504171b3/" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+  </footer>
+</div>
